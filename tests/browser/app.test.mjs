@@ -104,6 +104,8 @@ test('the help dialog pauses a running game and resumes it on close', async () =
   assert.equal(await page.locator('#help-dialog').isVisible(), true);
   assert.equal(await status(page), 'paused');
   await page.keyboard.press('Escape');
+  // The dialog close event is queued by the browser after the key event.
+  await page.waitForFunction(() => document.body.dataset.status === 'playing');
   assert.equal(await status(page), 'playing');
   await close();
 });
